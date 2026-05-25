@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iGreen Telecom – Portabilidade com 30 dias grátis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060606;
+            --bg-card: #101010;
+            --green: #5ac834;
+            --green-bright: #8fff2f;
+            --green-neon: #c8ff00;
+            --green-border: #1e4a0e;
+            --white: #ffffff;
+            --gray: #888;
+            --gray-light: #bbb;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: rgba(6,6,6,0.95);
+            backdrop-filter: blur(12px);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            border-bottom: 1px solid #1a2e10;
+        }
+
+        .logo-wrap { display: flex; align-items: center; gap: 10px; }
+        .logo-wrap svg { height: 44px; width: auto; }
+
+        .btn-whatsapp-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25D366;
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-whatsapp-header:hover { transform: scale(1.04); box-shadow: 0 4px 16px rgba(37,211,102,.4); }
+        .btn-whatsapp-header .label-desktop { display: inline; }
+        @media(max-width:480px){ .btn-whatsapp-header .label-desktop { display:none; } }
+
+        /* ── HERO ── */
+        .hero {
+            text-align: center;
+            padding: 56px 24px 36px;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, #0c2505 0%, var(--bg) 75%);
+        }
+
+        .badge-free {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(90,200,52,.13);
+            border: 1px solid rgba(90,200,52,.35);
+            color: var(--green-bright);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 5vw, 3.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+        .hero h1 em { font-style: normal; color: var(--green); }
+
+        .hero-sub {
+            color: var(--gray-light);
+            font-size: 1rem;
+            max-width: 480px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+        }
+
+        .hero-chips {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,.05);
+            border: 1px solid #222;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--gray-light);
+        }
+        .chip svg { color: var(--green); flex-shrink: 0; }
+
+        /* ── BANNER 30 DIAS ── */
+        .banner-free {
+            margin: 32px auto;
+            max-width: 1060px;
+            padding: 0 20px;
+        }
+        .banner-free-inner {
+            background: linear-gradient(135deg, #0c230300 0%, #0f2e05 100%);
+            border: 1px solid rgba(90,200,52,.25);
+            border-radius: 14px;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .banner-free-inner h3 { font-size: 1.1rem; font-weight: 800; color: var(--green-bright); }
+        .banner-free-inner p  { font-size: 13px; color: var(--gray); margin-top: 2px; }
+        .badge-gratis {
+            background: var(--green-neon);
+            color: #000;
+            padding: 8px 22px;
+            border-radius: 100px;
+            font-weight: 900;
+            font-size: 14px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* ── PLANS ── */
+        .plans-section {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 28px;
+            font-weight: 500;
+        }
+        .section-title strong { color: var(--white); }
+
+        .plans-row1 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        .plans-row2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border: 2px solid var(--green-border);
+            border-radius: 16px;
+            padding: 22px 20px;
+            cursor: pointer;
+            transition: border-color .25s, transform .25s, box-shadow .25s;
+            position: relative;
+            overflow: hidden;
+        }
+        .plan-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(90,200,52,.06), transparent 60%);
+            opacity: 0;
+            transition: opacity .25s;
+        }
+        .plan-card:hover { border-color: var(--green); transform: translateY(-5px); box-shadow: 0 18px 40px rgba(90,200,52,.18); }
+        .plan-card:hover::after { opacity: 1; }
+        .plan-card.active { border-color: var(--green-bright); box-shadow: 0 0 0 1px var(--green-bright), 0 20px 50px rgba(143,255,47,.25); }
+        .plan-card.active::after { opacity: 1; }
+
+        .plan-label { font-size: .85rem; color: var(--gray); font-weight: 600; margin-bottom: 2px; }
+        .plan-gb { font-size: 3.2rem; font-weight: 900; line-height: 1; margin-bottom: 6px; }
+        .plan-gb sup { font-size: 1.4rem; color: var(--green); vertical-align: top; margin-top: 8px; display: inline-block; }
+
+        .portability-tag {
+            display: inline-block;
+            background: var(--green-neon);
+            color: #000;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        .plan-features { list-style: none; margin-bottom: 16px; }
+        .plan-features li { font-size: 12.5px; color: #bbb; padding: 3px 0; display: flex; align-items: center; gap: 6px; }
+        .plan-features li::before { content: '✓'; color: var(--green); font-weight: 800; font-size: 13px; }
+
+        .plan-price-wrap { margin-bottom: 14px; }
+        .plan-price { display: flex; align-items: flex-end; gap: 1px; line-height: 1; }
+        .plan-price .rs  { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+        .plan-price .val { font-size: 2.6rem; font-weight: 900; color: var(--green); }
+        .plan-price .mes { font-size: 13px; color: var(--gray); margin-bottom: 4px; align-self: flex-end; }
+        .plan-price-note { font-size: 10.5px; color: #555; margin-top: 4px; line-height: 1.4; }
+
+        .btn-choose {
+            width: 100%;
+            background: linear-gradient(135deg, var(--green), var(--green-bright));
+            color: #000;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: opacity .2s, transform .15s, box-shadow .2s;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+        .btn-choose:hover { box-shadow: 0 4px 18px rgba(90,200,52,.45); transform: scale(1.02); }
+        .plan-card.active .btn-choose { background: #fff; }
+
+        /* ── FORM ── */
+        #formSection {
+            display: none;
+            max-width: 620px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            animation: fadeSlide .4s ease both;
+        }
+        #formSection.show { display: block; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-box {
+            background: var(--bg-card);
+            border: 1px solid #1a3a0a;
+            border-radius: 20px;
+            padding: 32px 28px;
+        }
+        @media(max-width:480px){ .form-box { padding: 22px 16px; } }
+
+        .form-heading    { font-size: 1.3rem; font-weight: 900; margin-bottom: 4px; }
+        .form-subheading { font-size: 13px; color: var(--gray); margin-bottom: 20px; line-height: 1.5; }
+
+        .selected-plan-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(90,200,52,.13);
+            border: 1px solid rgba(90,200,52,.3);
+            color: var(--green-bright);
+            padding: 7px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 26px;
+        }
+
+        .block-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 14px;
+        }
+        .divider { height: 1px; background: #1c1c1c; margin: 22px 0; }
+
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 12px; font-weight: 700; color: #999; margin-bottom: 5px; letter-spacing: .3px; }
+        .field input,
+        .field select {
+            width: 100%;
+            background: #181818;
+            border: 1.5px solid #252525;
+            color: var(--white);
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color .2s;
+            -webkit-appearance: none;
+        }
+        .field input:focus,
+        .field select:focus { border-color: var(--green); }
+        .field input::placeholder { color: #3a3a3a; }
+        .field select option { background: #1a1a1a; }
+
+        .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media(max-width:480px){ .row2 { grid-template-columns: 1fr; } }
+
+        .check-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; cursor: pointer; }
+        .check-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+        .check-row span { font-size: 13.5px; color: #ccc; }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--green), var(--green-bright));
+            color: #000;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform .15s, box-shadow .2s, opacity .2s;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-top: 6px;
+        }
+        .btn-submit:hover { transform: scale(1.02); box-shadow: 0 8px 28px rgba(90,200,52,.4); }
+        .btn-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+        .privacy-note { text-align: center; font-size: 11px; color: #444; margin-top: 12px; line-height: 1.5; }
+
+        /* ── SUCCESS ── */
+        #successMsg { display: none; text-align: center; padding: 40px 20px; }
+        #successMsg.show { display: block; }
+        .success-icon  { font-size: 64px; margin-bottom: 14px; }
+        .success-title { font-size: 1.6rem; font-weight: 900; color: var(--green-bright); margin-bottom: 10px; }
+        .success-text  { color: var(--gray-light); font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+        .btn-success-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: #25D366;
+            color: #fff;
+            padding: 13px 28px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            transition: transform .2s;
+        }
+        .btn-success-wa:hover { transform: scale(1.04); }
+
+        /* ── FOOTER ── */
+        footer { border-top: 1px solid #131313; padding: 36px 24px; text-align: center; }
+        footer .footer-logo { margin-bottom: 14px; }
+        footer p { font-size: 11px; color: #3a3a3a; line-height: 2; max-width: 600px; margin: 0 auto; }
+
+        /* ── FLOATING WA ── */
+        .wa-float {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #25D366;
+            color: #fff;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,.55);
+            z-index: 999;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,.7); }
+        .wa-float::before {
+            content: '';
+            position: absolute;
+            top: 4px; right: 4px;
+            width: 10px; height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { transform: scale(1); opacity: 1; }
+            50%      { transform: scale(1.5); opacity: .4; }
+        }
+
+        @media(max-width:768px){
+            .plans-row1 { grid-template-columns: 1fr; }
+            .plans-row2 { grid-template-columns: 1fr; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo-wrap">
+        <svg viewBox="0 0 220 52" xmlns="http://www.w3.org/2000/svg" aria-label="iGreen Telecom">
+            <g transform="translate(2,4)">
+                <circle cx="18" cy="14" r="10" fill="none" stroke="#5ac834" stroke-width="2.8"/>
+                <path d="M13,14 Q18,7 23,14" fill="none" stroke="#8fff2f" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M15,11 Q18,5 23,10 Q20,15 15,11Z" fill="#5ac834" opacity=".9"/>
+                <line x1="13.5" y1="21" x2="17" y2="25" stroke="#5ac834" stroke-width="2" stroke-linecap="round"/>
+                <line x1="22.5" y1="21" x2="19" y2="25" stroke="#5ac834" stroke-width="2" stroke-linecap="round"/>
+                <line x1="17"   y1="25" x2="19" y2="25" stroke="#5ac834" stroke-width="2" stroke-linecap="round"/>
+                <line x1="15"   y1="27" x2="21" y2="27" stroke="#5ac834" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="16"   y1="29" x2="20" y2="29" stroke="#5ac834" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+            <text x="40" y="36" font-family="Inter,sans-serif" font-weight="900" font-size="28" fill="#ffffff">i</text>
+            <text x="52" y="36" font-family="Inter,sans-serif" font-weight="900" font-size="28" fill="#5ac834">green</text>
+            <text x="40" y="49" font-family="Inter,sans-serif" font-weight="600" font-size="10.5" fill="#555" letter-spacing="3.5">TELECOM</text>
+        </svg>
+    </div>
+    <a class="btn-whatsapp-header"
+       href="https://wa.me/5553991644382?text=Ol%C3%A1%21+Tenho+d%C3%BAvidas+sobre+os+planos+iGreen+Telecom"
+       target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="label-desktop">Dúvidas? Fale conosco</span>
+    </a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="badge-free">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        Voucher exclusivo: 30 dias grátis
+    </div>
+    <h1>Faça sua portabilidade<br>e <em>ganhe 30 dias grátis</em></h1>
+    <p class="hero-sub">Sem compromisso. O período gratuito começa apenas após você ativar o chip — que chega em 7 a 10 dias úteis.</p>
+    <div class="hero-chips">
+        <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Ligações ilimitadas</span>
+        <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>WhatsApp ilimitado</span>
+        <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Internet acumulada</span>
+        <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Sinal TIM + Claro (em breve)</span>
+    </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner-free">
+    <div class="banner-free-inner">
+        <div>
+            <h3>🎁 30 dias gratuitos para testar</h3>
+            <p>Escolha um plano abaixo, preencha o cadastro e aguarde o chip chegar. Zero risco.</p>
+        </div>
+        <div class="badge-gratis">SEM CUSTO INICIAL</div>
+    </div>
+</div>
+
+<!-- PLANOS -->
+<section class="plans-section">
+    <p class="section-title"><strong>Escolha o plano ideal</strong> — clique para ver o formulário de cadastro</p>
+
+    <div class="plans-row1">
+        <div class="plan-card" onclick="selectPlan(this,'Plano Start – 11GB','R$54,90/mês')">
+            <div class="plan-label">Plano Start</div>
+            <div class="plan-gb">11<sup>GB</sup></div>
+            <div class="portability-tag">6GB + 5GB na portabilidade</div>
+            <ul class="plan-features">
+                <li>Ligações <strong>ILIMITADAS</strong></li>
+                <li>WhatsApp <strong>ILIMITADO</strong></li>
+                <li>Internet <strong>ACUMULADA</strong></li>
+                <li>iGreen Club <strong>GRÁTIS</strong></li>
+            </ul>
+            <div class="plan-price-wrap">
+                <div class="plan-price"><span class="rs">R$</span><span class="val">54,90</span><span class="mes">/mês</span></div>
+                <div class="plan-price-note">Sem portabilidade: R$59,90/mês com 1GB</div>
+            </div>
+            <button class="btn-choose">Quero este plano →</button>
+        </div>
+
+        <div class="plan-card" onclick="selectPlan(this,'Plano Mega – 15GB','R$59,90/mês')">
+            <div class="plan-label">Plano Mega</div>
+            <div class="plan-gb">15<sup>GB</sup></div>
+            <div class="portability-tag">10GB + 5GB na portabilidade</div>
+            <ul class="plan-features">
+                <li>Ligações <strong>ILIMITADAS</strong></li>
+                <li>WhatsApp <strong>ILIMITADO</strong></li>
+                <li>Internet <strong>ACUMULADA</strong></li>
+                <li>iGreen Club <strong>GRÁTIS</strong></li>
+            </ul>
+            <div class="plan-price-wrap">
+                <div class="plan-price"><span class="rs">R$</span><span class="val">59,90</span><span class="mes">/mês</span></div>
+                <div class="plan-price-note">Sem portabilidade: R$64,90/mês com 10GB</div>
+            </div>
+            <button class="btn-choose">Quero este plano →</button>
+        </div>
+
+        <div class="plan-card" onclick="selectPlan(this,'Plano Giga – 20GB','R$69,90/mês')">
+            <div class="plan-label">Plano Giga</div>
+            <div class="plan-gb">20<sup>GB</sup></div>
+            <div class="portability-tag">15GB + 5GB na portabilidade</div>
+            <ul class="plan-features">
+                <li>Ligações <strong>ILIMITADAS</strong></li>
+                <li>WhatsApp <strong>ILIMITADO</strong></li>
+                <li>Internet <strong>ACUMULADA</strong></li>
+                <li>iGreen Club <strong>GRÁTIS</strong></li>
+            </ul>
+            <div class="plan-price-wrap">
+                <div class="plan-price"><span class="rs">R$</span><span class="val">69,90</span><span class="mes">/mês</span></div>
+                <div class="plan-price-note">Sem portabilidade: R$74,90/mês com 15GB</div>
+            </div>
+            <button class="btn-choose">Quero este plano →</button>
+        </div>
+    </div>
+
+    <div class="plans-row2">
+        <div class="plan-card" onclick="selectPlan(this,'Plano Ultra – 28GB','R$79,90/mês')">
+            <div class="plan-label">Plano Ultra</div>
+            <div class="plan-gb">28<sup>GB</sup></div>
+            <div class="portability-tag">23GB + 5GB na portabilidade</div>
+            <ul class="plan-features">
+                <li>Ligações <strong>ILIMITADAS</strong></li>
+                <li>WhatsApp <strong>ILIMITADO</strong></li>
+                <li>Internet <strong>ACUMULADA</strong></li>
+                <li>iGreen Club <strong>GRÁTIS</strong></li>
+            </ul>
+            <div class="plan-price-wrap">
+                <div class="plan-price"><span class="rs">R$</span><span class="val">79,90</span><span class="mes">/mês</span></div>
+                <div class="plan-price-note">Sem portabilidade: R$84,90/mês com 23GB</div>
+            </div>
+            <button class="btn-choose">Quero este plano →</button>
+        </div>
+
+        <div class="plan-card" onclick="selectPlan(this,'Plano Infinity – 50GB','R$99,90/mês')">
+            <div class="plan-label">Plano Infinity</div>
+            <div class="plan-gb">50<sup>GB</sup></div>
+            <div class="portability-tag">45GB + 5GB na portabilidade</div>
+            <ul class="plan-features">
+                <li>Ligações <strong>ILIMITADAS</strong></li>
+                <li>WhatsApp <strong>ILIMITADO</strong></li>
+                <li>Internet <strong>ACUMULADA</strong></li>
+                <li>iGreen Club <strong>GRÁTIS</strong></li>
+            </ul>
+            <div class="plan-price-wrap">
+                <div class="plan-price"><span class="rs">R$</span><span class="val">99,90</span><span class="mes">/mês</span></div>
+                <div class="plan-price-note">Sem portabilidade: R$104,90/mês com 45GB</div>
+            </div>
+            <button class="btn-choose">Quero este plano →</button>
+        </div>
+    </div>
+</section>
+
+<!-- FORMULÁRIO -->
+<section id="formSection">
+    <div class="form-box">
+        <div id="formContent">
+            <h2 class="form-heading">Complete seu cadastro</h2>
+            <p class="form-subheading">Preencha os dados abaixo. Entraremos em contato pelo WhatsApp para confirmar sua portabilidade.</p>
+            <div class="selected-plan-pill" id="planPill">✓ Plano selecionado</div>
+
+            <form id="leadForm" onsubmit="submitForm(event)" novalidate>
+                <input type="hidden" id="planField">
+
+                <div class="block-title">Dados Pessoais</div>
+                <div class="field">
+                    <label>Nome completo *</label>
+                    <input type="text" id="nome" placeholder="Seu nome completo" required autocomplete="name">
+                </div>
+                <div class="row2">
+                    <div class="field">
+                        <label>CPF *</label>
+                        <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" required inputmode="numeric">
+                    </div>
+                    <div class="field">
+                        <label>Data de nascimento *</label>
+                        <input type="date" id="nascimento" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>E-mail *</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required autocomplete="email">
+                </div>
+
+                <div class="divider"></div>
+                <div class="block-title">Contato &amp; Portabilidade</div>
+                <div class="row2">
+                    <div class="field">
+                        <label>WhatsApp para contato *</label>
+                        <input type="tel" id="whatsapp" placeholder="(00) 00000-0000" required inputmode="numeric">
+                    </div>
+                    <div class="field">
+                        <label>Número para portabilidade *</label>
+                        <input type="tel" id="numPorta" placeholder="(00) 00000-0000" required inputmode="numeric">
+                    </div>
+                </div>
+                <div class="row2">
+                    <div class="field">
+                        <label>Operadora atual *</label>
+                        <select id="operadora" required>
+                            <option value="">Selecione</option>
+                            <option>Vivo</option>
+                            <option>Claro</option>
+                            <option>TIM</option>
+                            <option>Oi</option>
+                            <option>Nextel / NXT</option>
+                            <option>Outra</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Modelo do celular *</label>
+                        <input type="text" id="modelo" placeholder="Ex: Moto G14, iPhone 12" required>
+                    </div>
+                </div>
+                <label class="check-row">
+                    <input type="checkbox" id="numNoCpf">
+                    <span>O número para portabilidade está no meu CPF</span>
+                </label>
+
+                <div class="divider"></div>
+                <div class="block-title">Endereço de entrega do chip</div>
+                <div class="row2">
+                    <div class="field">
+                        <label>CEP *</label>
+                        <input type="text" id="cep" placeholder="00000-000" maxlength="9" required inputmode="numeric" oninput="buscaCEP(this.value)">
+                    </div>
+                    <div class="field">
+                        <label>Número *</label>
+                        <input type="text" id="numEnd" placeholder="Ex: 123" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Rua / Logradouro *</label>
+                    <input type="text" id="rua" placeholder="Rua, Avenida, Travessa..." required>
+                </div>
+                <div class="row2">
+                    <div class="field">
+                        <label>Bairro *</label>
+                        <input type="text" id="bairro" placeholder="Bairro" required>
+                    </div>
+                    <div class="field">
+                        <label>Complemento</label>
+                        <input type="text" id="complemento" placeholder="Apto, Bloco, Casa...">
+                    </div>
+                </div>
+                <div class="row2">
+                    <div class="field">
+                        <label>Cidade *</label>
+                        <input type="text" id="cidade" placeholder="Cidade" required>
+                    </div>
+                    <div class="field">
+                        <label>Estado *</label>
+                        <select id="estado" required>
+                            <option value="">UF</option>
+                            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                            <option>SP</option><option>SE</option><option>TO</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnSubmit">Confirmar Cadastro →</button>
+                <p class="privacy-note">🔒 Seus dados são usados exclusivamente para a portabilidade iGreen Telecom.</p>
+            </form>
+        </div>
+
+        <!-- SUCESSO -->
+        <div id="successMsg">
+            <div class="success-icon">✅</div>
+            <div class="success-title">Cadastro recebido!</div>
+            <p class="success-text">
+                Obrigado! Em breve entraremos em contato pelo seu WhatsApp para confirmar a portabilidade.<br><br>
+                O chip físico chegará em <strong>7 a 10 dias úteis</strong>.<br>
+                Os <strong>30 dias gratuitos</strong> começam apenas após a ativação do chip.
+            </p>
+            <a class="btn-success-wa"
+               href="https://wa.me/5553991644382?text=Ol%C3%A1%21+Acabei+de+me+cadastrar+para+a+portabilidade+iGreen+Telecom"
+               target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Confirmar pelo WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">
+        <svg viewBox="0 0 220 52" xmlns="http://www.w3.org/2000/svg" style="height:36px;opacity:.6">
+            <text x="40" y="36" font-family="Inter,sans-serif" font-weight="900" font-size="28" fill="#ffffff">i</text>
+            <text x="52" y="36" font-family="Inter,sans-serif" font-weight="900" font-size="28" fill="#5ac834">green</text>
+            <text x="40" y="49" font-family="Inter,sans-serif" font-weight="600" font-size="10.5" fill="#555" letter-spacing="3.5">TELECOM</text>
+        </svg>
+    </div>
+    <p>
+        Internet Acumulada: Não utilizada no período, será válida até o dia da recarga.<br>
+        Consulte o regulamento do iGreen Club no site. · 5G: consulte a cobertura. O iPhone não está incluído.<br>
+        Fale conosco: (53) 99164-4382 · © 2025 iGreen Telecom. Todos os direitos reservados.
+    </p>
+</footer>
+
+<!-- FLOATING WA -->
+<a class="wa-float"
+   href="https://wa.me/5553991644382?text=Ol%C3%A1%21+Tenho+d%C3%BAvidas+sobre+a+portabilidade+iGreen+Telecom"
+   target="_blank" rel="noopener" title="Fale conosco pelo WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// ================================================================
+//  Cole aqui a URL do Google Apps Script após publicar na hospedagem
+// ================================================================
+const SHEETS_URL = 'COLE_AQUI_A_URL_DO_APPS_SCRIPT';
+// ================================================================
+
+function selectPlan(card, nome, preco) {
+    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    document.getElementById('planField').value = nome + ' — ' + preco;
+    document.getElementById('planPill').textContent = '✓ ' + nome + ' — ' + preco;
+    const sec = document.getElementById('formSection');
+    sec.classList.add('show');
+    sec.style.animation = 'none';
+    sec.offsetHeight;
+    sec.style.animation = '';
+    setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+}
+
+async function buscaCEP(v) {
+    const cep = v.replace(/\D/g, '');
+    if (cep.length !== 8) return;
+    try {
+        const r = await fetch('https://viacep.com.br/ws/' + cep + '/json/');
+        const d = await r.json();
+        if (d.erro) return;
+        document.getElementById('rua').value   = d.logradouro || '';
+        document.getElementById('bairro').value = d.bairro     || '';
+        document.getElementById('cidade').value = d.localidade || '';
+        document.getElementById('estado').value = d.uf         || '';
+        document.getElementById('numEnd').focus();
+    } catch(_) {}
+}
+
+function maskCPF(v) {
+    return v.replace(/\D/g,'').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+}
+function maskPhone(v) {
+    v = v.replace(/\D/g,'');
+    if (v.length > 10) return v.replace(/(\d{2})(\d{5})(\d{4}).*/,'($1) $2-$3');
+    return v.replace(/(\d{2})(\d{4})(\d{0,4}).*/,'($1) $2-$3');
+}
+function maskCEP(v) {
+    return v.replace(/\D/g,'').replace(/(\d{5})(\d)/,'$1-$2');
+}
+
+document.getElementById('cpf').addEventListener('input', e => { e.target.value = maskCPF(e.target.value); });
+['whatsapp','numPorta'].forEach(id => {
+    document.getElementById(id).addEventListener('input', e => { e.target.value = maskPhone(e.target.value); });
+});
+document.getElementById('cep').addEventListener('input', e => { e.target.value = maskCEP(e.target.value); });
+
+async function submitForm(e) {
+    e.preventDefault();
+    const required = ['nome','cpf','nascimento','email','whatsapp','numPorta','operadora','modelo','cep','numEnd','rua','bairro','cidade','estado'];
+    let ok = true;
+    required.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) { el.style.borderColor = '#e05252'; ok = false; }
+        else { el.style.borderColor = ''; }
+    });
+    if (!ok) { alert('Por favor, preencha todos os campos obrigatórios.'); return; }
+
+    const btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    const payload = {
+        dataHora:            new Date().toLocaleString('pt-BR'),
+        plano:               document.getElementById('planField').value,
+        nome:                document.getElementById('nome').value,
+        cpf:                 document.getElementById('cpf').value,
+        email:               document.getElementById('email').value,
+        nascimento:          document.getElementById('nascimento').value,
+        whatsapp:            document.getElementById('whatsapp').value,
+        numeroPortabilidade: document.getElementById('numPorta').value,
+        numeroNoCpf:         document.getElementById('numNoCpf').checked ? 'Sim' : 'Não',
+        operadoraAtual:      document.getElementById('operadora').value,
+        modeloCelular:       document.getElementById('modelo').value,
+        cep:                 document.getElementById('cep').value,
+        rua:                 document.getElementById('rua').value,
+        numeroEndereco:      document.getElementById('numEnd').value,
+        complemento:         document.getElementById('complemento').value,
+        bairro:              document.getElementById('bairro').value,
+        cidade:              document.getElementById('cidade').value,
+        estado:              document.getElementById('estado').value
+    };
+
+    if (SHEETS_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+        try {
+            await fetch(SHEETS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(payload).toString()
+            });
+        } catch(_) {}
+    }
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+    document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>
